@@ -7,18 +7,21 @@ import (
 	"github.com/google/jsonschema-go/jsonschema"
 )
 
-// This example demonstrates how to define a JSON schema, validate JSON data and Go maps against it,
+// This example demonstrates how to define a JSON schema, validate JSON data and Go maps against it, and apply defaults.
 
 /*
+Expected output:
 
- Expected output:
-
+=== JSON Validation ===
 JSON validation successful
 Validation error: validating root: validating /properties/items: type: not-an-array has type "string", want "array"
+
+=== Map Validation ===
 Map validation successful
 Validation error: validating root: validating /properties/items: type: not-an-array has type "string", want "array"
-After applying defaults -> DefaultValue.txt
 
+=== Default Values ===
+After applying defaults -> DefaultValue.txt
 */
 
 func main() {
@@ -39,9 +42,11 @@ func main() {
 		"items": "not-an-array"
 	}`
 
+	fmt.Println("=== JSON Validation ===")
 	validateJSON(resolved, validJSON)
 	validateJSON(resolved, invalidJSON)
 
+	fmt.Println("\n=== Map Validation ===")
 	validMap := map[string]any{
 		"date_input":  "2023-10-05",
 		"target_file": "https://example.com/file.txt",
@@ -57,6 +62,7 @@ func main() {
 	validateMap(resolved, validMap)
 	validateMap(resolved, invalidMap)
 
+	fmt.Println("\n=== Default Values ===")
 	withoutTargetFile := map[string]any{
 		"date_input": "2023-10-05",
 		"items":      []string{"item1", "item2"},
