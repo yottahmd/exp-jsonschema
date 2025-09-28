@@ -7,6 +7,20 @@ import (
 	"github.com/google/jsonschema-go/jsonschema"
 )
 
+// This example demonstrates how to define a JSON schema, validate JSON data and Go maps against it,
+
+/*
+
+ Expected output:
+
+JSON validation successful
+Validation error: validating root: validating /properties/items: type: not-an-array has type "string", want "array"
+Map validation successful
+Validation error: validating root: validating /properties/items: type: not-an-array has type "string", want "array"
+After applying defaults -> DefaultValue.txt
+
+*/
+
 func main() {
 	resolved, err := testSchema.Resolve(nil)
 	if err != nil {
